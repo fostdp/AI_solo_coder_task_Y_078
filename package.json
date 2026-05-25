@@ -1,0 +1,33 @@
+{
+  "name": "synaptic-vesicle-simulator",
+  "version": "2.0.0",
+  "description": "神经突触囊泡循环模拟器 - 基于状态机的可配置神经科学模拟系统",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "npm run test:state-machine && npm run test:synapse && npm run test:api",
+    "test:state-machine": "node tests/test-state-machine.js",
+    "test:synapse": "node tests/test-synapse.js",
+    "test:api": "node tests/test-api.js",
+    "test:all": "node tests/test-state-machine.js && node tests/test-synapse.js"
+  },
+  "keywords": [
+    "neuroscience",
+    "synapse",
+    "vesicle",
+    "simulation",
+    "state-machine",
+    "canvas"
+  ],
+  "author": "Synapse Simulator",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2"
+  }
+}

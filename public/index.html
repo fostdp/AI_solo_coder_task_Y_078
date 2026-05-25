@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神经突触囊泡循环模拟器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🧠 神经突触囊泡循环模拟器</h1>
+            <p class="subtitle">调节动作电位频率与钙离子内流，维持高频神经传递</p>
+        </header>
+
+        <div class="main-content">
+            <div class="canvas-wrapper">
+                <canvas id="simulationCanvas" width="1000" height="600"></canvas>
+                <div class="overlay-info">
+                    <div class="info-item">
+                        <span class="label">得分</span>
+                        <span id="score" class="value">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">传递可靠性</span>
+                        <span id="reliability" class="value">100%</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">时间</span>
+                        <span id="timer" class="value">0s</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-panel">
+                <div class="control-section">
+                    <h2>⚡ 电生理参数</h2>
+                    
+                    <div class="control-group">
+                        <label for="apFrequency">
+                            动作电位频率: <span id="apFreqValue">5</span> Hz
+                        </label>
+                        <input type="range" id="apFrequency" min="0" max="50" value="5" step="1">
+                        <div class="slider-labels">
+                            <span>静息</span>
+                            <span>高频</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="calciumInflux">
+                            钙离子内流强度: <span id="calciumValue">50</span>%
+                        </label>
+                        <input type="range" id="calciumInflux" min="10" max="100" value="50" step="5">
+                        <div class="slider-labels">
+                            <span>弱</span>
+                            <span>强</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="recyclingRate">
+                            囊泡回收速率: <span id="recyclingValue">50</span>%
+                        </label>
+                        <input type="range" id="recyclingRate" min="10" max="100" value="50" step="5">
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h2>📊 实时状态</h2>
+                    <div class="status-grid">
+                        <div class="status-item">
+                            <span class="status-label">囊泡总数</span>
+                            <span id="totalVesicles" class="status-value">0</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">锚定囊泡</span>
+                            <span id="dockedVesicles" class="status-value">0</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">融合囊泡</span>
+                            <span id="fusedVesicles" class="status-value">0</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">回收中囊泡</span>
+                            <span id="recyclingVesicles" class="status-value">0</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">递质释放量</span>
+                            <span id="transmitterReleased" class="status-value">0</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">突触强度</span>
+                            <span id="synapticStrength" class="status-value">1.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h2>🎮 游戏控制</h2>
+                    <div class="button-group">
+                        <button id="startBtn" class="btn btn-primary">开始模拟</button>
+                        <button id="pauseBtn" class="btn btn-secondary">暂停</button>
+                        <button id="resetBtn" class="btn btn-danger">重置</button>
+                        <button id="saveBtn" class="btn btn-success">保存记录</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h2>📖 游戏说明</h2>
+                    <div class="instructions">
+                        <p>🎯 <strong>目标：</strong>在高频刺激下维持高传递可靠性</p>
+                        <p>🔬 <strong>机制：</strong>动作电位触发钙离子内流，促使囊泡融合释放递质</p>
+                        <p>⚖️ <strong>平衡：</strong>高频释放快但囊泡消耗快，需匹配回收速率</p>
+                        <p>🧪 <strong>可塑性：</strong>持续高频刺激会增强突触强度</p>
+                        <p>📈 <strong>得分：</strong>基于传递可靠性 × 刺激频率 × 持续时间</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="records-section">
+            <h2>📋 历史记录</h2>
+            <div id="recordsList" class="records-list">
+                <p class="no-records">暂无记录，完成一次模拟后保存记录</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="vesicle-state-machine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
